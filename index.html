@@ -29,14 +29,6 @@
     th h3 { color: #ffffff; margin: 0; }
     tr:nth-child(even) { background-color: #eef2f6; }
     #last-updated { margin-top: 30px; }
-    .explore button { font-family: inherit; font-size: 18px; padding: 8px 18px; margin: 0 8px 12px 0; border: 2px solid #1a5c8a; background: #ffffff; color: #1a5c8a; border-radius: 6px; cursor: pointer; }
-    .explore button.active { background: #1a5c8a; color: #ffffff; }
-    .bar-row { display: flex; align-items: center; margin: 8px 0; cursor: pointer; }
-    .bar-label { width: 110px; }
-    .bar-track { flex: 1; background: #eef2f6; border-radius: 4px; height: 34px; }
-    .bar-fill { height: 34px; border-radius: 4px; background: #9fb6c8; width: 0; transition: width 0.8s ease, background 0.3s; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #ffffff; font-weight: bold; box-sizing: border-box; }
-    .bar-fill.active { background: #1a5c8a; }
-    #explore-detail { min-height: 60px; margin-top: 14px; padding: 12px 16px; background: #eef2f6; border-left: 5px solid #1a5c8a; }
   </style>
 </head>
 <body>
@@ -60,7 +52,6 @@
       <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Limitations">Limitations of battery storage</a></td></tr>
       <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#GridForming">Grid-forming batteries</a></td></tr>
       <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Conclusion">Conclusion</a></td></tr>
-      <tr><td><a href="#Explore">Interactive chart: battery output by nation</a></td></tr>
       <tr><td><a href="#Presentation">Presentation</a></td></tr>
       <tr><td><a href="#References">References</a></td></tr>
   </table>
@@ -98,49 +89,6 @@
     <h4 id="Conclusion">Conclusion</h4>
     <p>The Scottish connection shows that batteries are developing beyond short-term storage and rapid frequency response. Together with their rapid expansion, these new functions make battery storage an increasingly important part of a reliable electricity system.</p>
   </div>
- 
-  <hr>
-  <h3 id="Explore">Interactive chart: battery output by nation</h3>
-  <div class="explore">
-    <p>Click a nation, a button or a bar to see its share of Great Britain's grid-scale battery output in 2025.</p>
-    <div id="explore-buttons"></div>
-    <div id="explore-bars"></div>
-    <div id="explore-detail" aria-live="polite">Select a nation to see more detail.</div>
-  </div>
-  <script>
-    (function () {
-      var data = [
-        { name: "England", share: 74, note: "England produced the largest share of battery output, about three quarters of the total." },
-        { name: "Scotland", share: 24, note: "Scotland produced almost a quarter of the output. Great Britain's first grid-forming battery connected here in 2025." },
-        { name: "Wales", share: 2.1, note: "Wales produced a small share of the output, at 2.1%." }
-      ];
-      var btns = document.getElementById("explore-buttons");
-      var bars = document.getElementById("explore-bars");
-      var detail = document.getElementById("explore-detail");
-      var fills = [], buttons = [];
-      function select(i) {
-        detail.textContent = data[i].name + ": " + data[i].share + "% of output in 2025. " + data[i].note + " (DESNZ, 2026; provisional, figures rounded)";
-        for (var k = 0; k < data.length; k++) {
-          fills[k].className = "bar-fill" + (k === i ? " active" : "");
-          buttons[k].className = (k === i ? "active" : "");
-        }
-      }
-      data.forEach(function (d, i) {
-        var b = document.createElement("button");
-        b.textContent = d.name;
-        b.onclick = function () { select(i); };
-        btns.appendChild(b); buttons.push(b);
-        var row = document.createElement("div"); row.className = "bar-row";
-        var lab = document.createElement("div"); lab.className = "bar-label"; lab.textContent = d.name;
-        var track = document.createElement("div"); track.className = "bar-track";
-        var fill = document.createElement("div"); fill.className = "bar-fill"; fill.textContent = d.share + "%";
-        track.appendChild(fill); row.appendChild(lab); row.appendChild(track);
-        row.onclick = function () { select(i); };
-        bars.appendChild(row); fills.push(fill);
-      });
-      setTimeout(function () { data.forEach(function (d, i) { fills[i].style.width = Math.max(d.share, 6) + "%"; }); }, 100);
-    })();
-  </script>
  
   <hr>
   <h3 id="Presentation">Presentation</h3>
