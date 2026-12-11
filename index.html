@@ -32,14 +32,14 @@
   </style>
 </head>
 <body>
- 
+
   <img src="Surrey banner.png" alt="University of Surrey banner" width="1200" height="300">
   <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
   <h2>Student URN: 7007311</h2>
   <hr>
   <h2 style="font-family:calibri;"><b>How battery storage balances the UK electricity grid</b></h2>
   <hr>
- 
+
   <!-- Table of contents -->
   <table>
     <tr><th><h3>Table of contents</h3></th></tr>
@@ -55,17 +55,17 @@
       <tr><td><a href="#Presentation">Presentation</a></td></tr>
       <tr><td><a href="#References">References</a></td></tr>
   </table>
- 
+
   <hr>
   <h3 id="Abstract">Abstract</h3>
   <p>Great Britain's electricity grid must keep its frequency close to 50 hertz (Hz), but changing wind and solar output and fewer traditional power stations, which provide natural stability, make this increasingly difficult. This article explains how large-scale batteries help balance the grid by releasing electricity when supply is low and absorbing it when there is a surplus. It shows how fast frequency services help control frequency, performing better than older services when properly set up, and how battery use has expanded, with annual output rising from 0.5 to almost 2,300 gigawatt-hours (GWh) between 2017 and 2025. It considers batteries' limits, since their average maximum discharge lasts over one hour, and the need for longer-duration storage. Finally, it describes grid-forming batteries, which set their own voltage and frequency and can provide some of the stability that traditional power stations once supplied. Batteries are increasingly important to a reliable electricity system.</p>
- 
+
   <hr>
   <h3 id="Introduction">Introduction</h3>
   <div id="Introduction_InText">
     <p>Battery storage in the UK has grown rapidly: according to the Department for Energy Security and Net Zero (DESNZ), capacity reached 7.5 gigawatts (GW), a measure of power, in 2025, including a record 2.3 GW added in a single year <a href="#ref-DESNZ2026">(DESNZ, 2026)</a>. These batteries matter because wind and solar change with the weather, and fewer traditional power stations mean less natural stability in the system <a href="#ref-Greenwood2017">(Greenwood et al., 2017)</a>. This article explains how large-scale batteries help balance Great Britain's grid and support renewable energy. It covers why frequency must be controlled and how batteries respond through fast services such as Dynamic Containment <a href="#ref-Cao2024">(Cao et al., 2024)</a>. It then looks at how widely they are used, where their limits lie, and how grid-forming batteries may help.</p>
   </div>
- 
+
   <hr>
   <h3 id="Analysis">Analysis and discussion</h3>
   <div id="Analysis_InText">
@@ -89,14 +89,14 @@
     <h4 id="Conclusion">Conclusion</h4>
     <p>The Scottish connection shows that batteries are developing beyond short-term storage and rapid frequency response. Together with their rapid expansion, these new functions make battery storage an increasingly important part of a reliable electricity system.</p>
   </div>
- 
+
   <hr>
   <h3 id="Presentation">Presentation</h3>
   <video width="800" controls preload="metadata" style="max-width:100%;">
     <source src="presentation.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
- 
+
   <hr>
   <h3 id="References">References</h3>
     <p class="ref" id="ref-Cao2024">Cao, X., Engelhardt, J., Ziras, C., Marinelli, M. and Zhao, N. (2024) 'Battery energy storage systems providing dynamic containment frequency response service', <i>International Journal of Electrical Power &amp; Energy Systems</i>, 162, article 110288. Available at: <a href="https://doi.org/10.1016/j.ijepes.2024.110288">https://doi.org/10.1016/j.ijepes.2024.110288</a> (Accessed: 9 December 2026).</p>
@@ -109,22 +109,22 @@
     <p class="ref" id="ref-Ofgem2020">Ofgem (2020) <i>9 August 2019 power outage report</i>. 3 January. Available at: <a href="https://www.ofgem.gov.uk/system/files/docs/2020/01/9_august_2019_power_outage_report.pdf">https://www.ofgem.gov.uk/system/files/docs/2020/01/9_august_2019_power_outage_report.pdf</a> (Accessed: 9 December 2026).</p>
     <p class="ref" id="ref-Ofgem2025">Ofgem (2025) <i>Ofgem super-charging clean power storage for first time in 40 years</i>. Press release, 8 April. Available at: <a href="https://ofgem.gov.uk/press-release/ofgem-super-charging-clean-power-storage-first-time-40-years">https://ofgem.gov.uk/press-release/ofgem-super-charging-clean-power-storage-first-time-40-years</a> (Accessed: 9 December 2026).</p>
     <p class="ref" id="ref-Ofgem2026">Ofgem (2026) <i>Ofgem gives green light to first wave of long duration electricity storage projects</i>. Press release, 4 December. Available at: <a href="https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects">https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects</a> (Accessed: 9 December 2026).</p>
- 
+
   <!-- Adding last update -->
   <div id="last-updated">Loading last update time...</div>
- 
+
   <!-- Verify Button -->
   <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
     Verify Last Modified Time
   </button>
- 
+
   <script>
     async function getLastUpdatedTime() {
       const username = 'fepsfy7007311';
       const repo = 'FEPSFY7007311';
- 
+
       const url = `https://api.github.com/repos/${username}/${repo}/commits`;
- 
+
       try {
         const response = await fetch(url, {
           method: 'GET',
@@ -132,15 +132,15 @@
             'Accept': 'application/vnd.github.v3+json',
           }
         });
- 
+
         if (!response.ok) {
           throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
         }
- 
+
         const commits = await response.json();
         if (commits && commits.length > 0) {
           const lastCommitDate = new Date(commits[0].commit.committer.date);
- 
+
           // Displaying the time on load
           document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
         } else {
@@ -151,18 +151,18 @@
         document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
       }
     }
- 
+
     // Function to verify the last update time by re-fetching it from the API
     async function verifyLastUpdatedTime() {
       document.getElementById('last-updated').innerText = 'Verifying...';
       await getLastUpdatedTime();
       alert("Last modified time has been successfully verified from GitHub API.");
     }
- 
+
     // Initial load to display the time on page load
     window.onload = getLastUpdatedTime;
   </script>
- 
+
   <!-- Word count function -->
   <p id="totalWordCount"></p>
   <hr>
@@ -173,7 +173,7 @@
       const wordArray = text.trim().split(/\s+/);
       return wordArray.length;
     }
- 
+
     // Function to calculate and display total word count from selected sections
     function displayTotalWordCount() {
       const IntroductionCount = displayWordCount("Introduction_InText");
@@ -181,11 +181,10 @@
       const totalWordCount = IntroductionCount + AnalysisCount;
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
- 
+
     // Run the function for specific sections and display total count when the page loads
     window.addEventListener('load', displayTotalWordCount);
   </script>
- 
+
 </body>
 </html>
- 
