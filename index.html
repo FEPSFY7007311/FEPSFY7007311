@@ -29,17 +29,25 @@
     th h3 { color: #ffffff; margin: 0; }
     tr:nth-child(even) { background-color: #eef2f6; }
     #last-updated { margin-top: 30px; }
+    .explore button { font-family: inherit; font-size: 18px; padding: 8px 18px; margin: 0 8px 12px 0; border: 2px solid #1a5c8a; background: #ffffff; color: #1a5c8a; border-radius: 6px; cursor: pointer; }
+    .explore button.active { background: #1a5c8a; color: #ffffff; }
+    .bar-row { display: flex; align-items: center; margin: 8px 0; cursor: pointer; }
+    .bar-label { width: 110px; }
+    .bar-track { flex: 1; background: #eef2f6; border-radius: 4px; height: 34px; }
+    .bar-fill { height: 34px; border-radius: 4px; background: #9fb6c8; width: 0; transition: width 0.8s ease, background 0.3s; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #ffffff; font-weight: bold; box-sizing: border-box; }
+    .bar-fill.active { background: #1a5c8a; }
+    #explore-detail { min-height: 60px; margin-top: 14px; padding: 12px 16px; background: #eef2f6; border-left: 5px solid #1a5c8a; }
   </style>
 </head>
 <body>
-
+ 
   <img src="Surrey banner.png" alt="University of Surrey banner" width="1200" height="300">
   <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
   <h2>Student URN: 7007311</h2>
   <hr>
   <h2 style="font-family:calibri;"><b>How battery storage balances the UK electricity grid</b></h2>
   <hr>
-
+ 
   <!-- Table of contents -->
   <table>
     <tr><th><h3>Table of contents</h3></th></tr>
@@ -52,26 +60,28 @@
       <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Limitations">Limitations of battery storage</a></td></tr>
       <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#GridForming">Grid-forming batteries</a></td></tr>
       <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Conclusion">Conclusion</a></td></tr>
+      <tr><td><a href="#Explore">Explore Table 1</a></td></tr>
+      <tr><td><a href="#Presentation">Presentation</a></td></tr>
       <tr><td><a href="#References">References</a></td></tr>
   </table>
-
+ 
   <hr>
   <h3 id="Abstract">Abstract</h3>
-  <p>Great Britain's electricity grid must keep its frequency close to 50 Hz, but changing wind and solar output and fewer traditional power stations, which provide natural stability, make this increasingly difficult. This article explains how large-scale batteries help balance the grid by releasing electricity when supply is low and absorbing it when there is a surplus. It shows how fast frequency services help control frequency, performing better than older services when properly set up, and how battery use has expanded, with annual output rising from 0.5 to almost 2,300 gigawatt-hours (GWh) between 2017 and 2025. It considers batteries' limits, since their average maximum discharge lasts over one hour, and the need for longer-duration storage. Finally, it describes grid-forming batteries, which set their own voltage and frequency and can provide some of the stability that traditional power stations once supplied. Batteries are increasingly important to a reliable electricity system.</p>
-
+  <p>Great Britain's electricity grid must keep its frequency close to 50 hertz (Hz), but changing wind and solar output and fewer traditional power stations, which provide natural stability, make this increasingly difficult. This article explains how large-scale batteries help balance the grid by releasing electricity when supply is low and absorbing it when there is a surplus. It shows how fast frequency services help control frequency, performing better than older services when properly set up, and how battery use has expanded, with annual output rising from 0.5 to almost 2,300 gigawatt-hours (GWh) between 2017 and 2025. It considers batteries' limits, since their average maximum discharge lasts over one hour, and the need for longer-duration storage. Finally, it describes grid-forming batteries, which set their own voltage and frequency and can provide some of the stability that traditional power stations once supplied. Batteries are increasingly important to a reliable electricity system.</p>
+ 
   <hr>
   <h3 id="Introduction">Introduction</h3>
   <div id="Introduction_InText">
-    <p>Battery storage in the UK has grown rapidly: capacity reached 7.5 gigawatts (GW), a measure of power, in 2025, including a record 2.3 GW added in a single year <a href="#ref-DESNZ2026">(DESNZ, 2026)</a>. These batteries matter because wind and solar change with the weather, and fewer traditional power stations mean less natural stability in the system <a href="#ref-Greenwood2017">(Greenwood et al., 2017)</a>. This article explains how large-scale batteries help balance Great Britain's grid and support renewable energy. It covers why frequency must be controlled and how batteries respond through fast services such as Dynamic Containment <a href="#ref-Cao2024">(Cao et al., 2024)</a>. It then looks at how widely they are used, where their limits lie, and how grid-forming batteries may help.</p>
+    <p>Battery storage in the UK has grown rapidly: according to the Department for Energy Security and Net Zero (DESNZ), capacity reached 7.5 gigawatts (GW), a measure of power, in 2025, including a record 2.3 GW added in a single year <a href="#ref-DESNZ2026">(DESNZ, 2026)</a>. These batteries matter because wind and solar change with the weather, and fewer traditional power stations mean less natural stability in the system <a href="#ref-Greenwood2017">(Greenwood et al., 2017)</a>. This article explains how large-scale batteries help balance Great Britain's grid and support renewable energy. It covers why frequency must be controlled and how batteries respond through fast services such as Dynamic Containment <a href="#ref-Cao2024">(Cao et al., 2024)</a>. It then looks at how widely they are used, where their limits lie, and how grid-forming batteries may help.</p>
   </div>
-
+ 
   <hr>
   <h3 id="Analysis">Analysis and discussion</h3>
   <div id="Analysis_InText">
     <h4 id="FrequencyInertia">Frequency and inertia</h4>
-    <p>Grid frequency must be kept close to 50 Hz because electrical equipment is designed to operate at this rate. Frequency measures how many complete cycles alternating current makes each second; in Britain, that is 50 cycles per second <a href="#ref-NESOfrequency">(NESO, n.d.b)</a>. When demand is greater than generation, frequency falls; when generation is greater, it rises. Large traditional power stations contain heavy rotating generators. Their stored kinetic energy provides inertia, a natural resistance to sudden changes in frequency <a href="#ref-Greenwood2017">(Greenwood et al., 2017)</a>. As these power stations are replaced by renewable generation, this support is reduced. Wind and solar output also changes with the weather, making supply less predictable <a href="#ref-Leslie2025">(Leslie, 2025)</a>. If frequency moves too far outside safe limits, generators can disconnect automatically, worsening the imbalance and risking wider supply problems (<a href="#ref-Greenwood2017">Greenwood et al., 2017</a>; <a href="#ref-Ofgem2020">Ofgem, 2020</a>). This makes a fast response essential.</p>
+    <p>Grid frequency must be kept close to 50 hertz (Hz) because electrical equipment is designed to operate at this rate. Frequency measures how many complete cycles alternating current makes each second; in Britain, that is 50 cycles per second <a href="#ref-NESOfrequency">(NESO, n.d.b)</a>. When demand is greater than generation, frequency falls; when generation is greater, it rises. Large traditional power stations contain heavy rotating generators. Their stored kinetic energy provides inertia, a natural resistance to sudden changes in frequency <a href="#ref-Greenwood2017">(Greenwood et al., 2017)</a>. As these power stations are replaced by renewable generation, this support is reduced. Wind and solar output also changes with the weather, making supply less predictable <a href="#ref-Leslie2025">(Leslie, 2025)</a>. If frequency moves too far outside safe limits, generators can disconnect automatically, worsening the imbalance and risking wider supply problems (<a href="#ref-Greenwood2017">Greenwood et al., 2017</a>; <a href="#ref-Ofgem2020">Ofgem, 2020</a>). This makes a fast response essential.</p>
     <h4 id="HowBatteriesRespond">How batteries respond</h4>
-    <p>Batteries help control frequency by responding quickly to changes in supply and demand. When demand exceeds supply, they discharge electricity into the grid; when there is a surplus, they charge and absorb it. <a href="#ref-Greenwood2017">Greenwood et al. (2017)</a> explain that energy storage can supply or absorb power when frequency moves away from its normal level. Dynamic Containment is a fast frequency service used in Great Britain, and NESO requires it to begin responding within 0.5 seconds and reach full delivery within one second <a href="#ref-NESOdynamic">(NESO, n.d.a)</a>. <a href="#ref-Cao2024">Cao et al. (2024)</a> found that poor charge-level management can make a battery's stored charge fluctuate, reducing performance. However, when configured correctly, Dynamic Containment performed better than the older Enhanced Frequency Response service, an earlier fast-response scheme, for frequency quality, charge levels and battery wear <a href="#ref-Cao2024">(Cao et al., 2024)</a>. Fast action matters because it can correct a disturbance before frequency moves too far from 50 Hz <a href="#ref-Greenwood2017">(Greenwood et al., 2017)</a>. This growing role raises the question of how widely batteries are now being used.</p>
+    <p>Batteries help control frequency by responding quickly to changes in supply and demand. When demand exceeds supply, they discharge electricity into the grid; when there is a surplus, they charge and absorb it. <a href="#ref-Greenwood2017">Greenwood et al. (2017)</a> explain that energy storage can supply or absorb power when frequency moves away from its normal level. Dynamic Containment is a fast frequency service used in Great Britain, and the National Energy System Operator (NESO) requires it to begin responding within 0.5 seconds and reach full delivery within one second <a href="#ref-NESOdynamic">(NESO, n.d.a)</a>. <a href="#ref-Cao2024">Cao et al. (2024)</a> found that poor charge-level management can make a battery's stored charge fluctuate, reducing performance. However, when configured correctly, Dynamic Containment performed better than the older Enhanced Frequency Response service, an earlier fast-response scheme, for frequency quality, charge levels and battery wear <a href="#ref-Cao2024">(Cao et al., 2024)</a>. Fast action matters because it can correct a disturbance before frequency moves too far from 50 Hz <a href="#ref-Greenwood2017">(Greenwood et al., 2017)</a>. This growing role raises the question of how widely batteries are now being used.</p>
     <h4 id="Growth">Growth of battery storage</h4>
     <p>Battery use has expanded sharply since the first major grid-scale project became operational in 2017. <a href="#ref-DESNZ2026">DESNZ (2026)</a> reports that annual output in Great Britain rose from 0.5 GWh in 2017 to almost 2,300 GWh in 2025, where a gigawatt-hour (GWh) is a measure of electrical energy delivered. These output figures cover Great Britain only <a href="#ref-DESNZ2026">(DESNZ, 2026)</a>. Batteries are also efficient: their average round-trip efficiency, the share of electricity recovered after charging and discharging, was 85% in 2025, compared with 81% for pumped storage, which stores energy by pumping water uphill <a href="#ref-DESNZ2026">(DESNZ, 2026)</a>. <a href="#ref-DESNZ2026">DESNZ (2026)</a> also estimates that in recent years around 70% of battery output passed through the Balancing Mechanism, the system the grid operator uses to balance supply and demand, which suggests batteries are now a routine tool for balancing. <a href="#table1">Table 1</a> shows how this output was split between the nations in 2025.</p>
     <p id="table1"><b>Table 1: Share of Great Britain's grid-scale battery output by nation, 2025, provisional, figures rounded (<a href="#ref-DESNZ2026">DESNZ, 2026</a>)</b></p>
@@ -82,13 +92,63 @@
       <tr><td>Wales</td><td>2.1%</td></tr>
     </table>
     <h4 id="Limitations">Limitations of battery storage</h4>
-    <p>Batteries cannot provide electricity indefinitely. <a href="#ref-DESNZ2026">DESNZ (2026)</a> says the average maximum-discharge duration of recent grid-scale installations is over one hour and increasing. During a prolonged calm or cloudy spell, wind and solar output could stay low while batteries use up their stored energy. Long-duration electricity storage (LDES) is designed to cover longer gaps; Ofgem describes it as storage that can release electricity for typically eight hours or more <a href="#ref-Ofgem2025">(Ofgem, 2025)</a>. Ofgem's cap-and-floor scheme, which guarantees projects a minimum income while capping their profits, has approved 16 LDES projects, including pumped-storage hydro <a href="#ref-Ofgem2026">(Ofgem, 2026)</a>. Alongside storing energy for longer, newer batteries are also being designed to provide stability that power stations once supplied.</p>
+    <p>Batteries cannot provide electricity indefinitely. <a href="#ref-DESNZ2026">DESNZ (2026)</a> says the average maximum-discharge duration of recent grid-scale installations is over one hour and increasing. During a prolonged calm or cloudy spell, wind and solar output could stay low while batteries use up their stored energy. Long-duration electricity storage (LDES) is designed to cover longer gaps; Ofgem, the energy regulator, describes it as storage that can release electricity for typically eight hours or more <a href="#ref-Ofgem2025">(Ofgem, 2025)</a>. Ofgem's cap-and-floor scheme, which guarantees projects a minimum income while capping their profits, has approved 16 LDES projects, including pumped-storage hydro <a href="#ref-Ofgem2026">(Ofgem, 2026)</a>. Alongside storing energy for longer, newer batteries are also being designed to provide stability that power stations once supplied.</p>
     <h4 id="GridForming">Grid-forming batteries</h4>
     <p>One recent development is a grid-forming battery, which can provide some stability traditionally supplied by large power stations. NESO announced on 11 March 2025 that Great Britain's first such site had connected in Scotland through its Stability Phase 2 Pathfinder <a href="#ref-NESO2025">(NESO, 2025)</a>. A grid-forming battery can set its own voltage and frequency rather than simply following the grid's existing signal. Its control system can mimic some behaviour of a traditional generator, including providing inertia and helping stabilise the network. Grid-forming technology can therefore help the system accept more renewable electricity while remaining stable.</p>
     <h4 id="Conclusion">Conclusion</h4>
     <p>The Scottish connection shows that batteries are developing beyond short-term storage and rapid frequency response. Together with their rapid expansion, these new functions make battery storage an increasingly important part of a reliable electricity system.</p>
   </div>
-
+ 
+  <hr>
+  <h3 id="Explore">Explore Table 1</h3>
+  <div class="explore">
+    <p>Click a nation, a button or a bar to see its share of Great Britain's grid-scale battery output in 2025.</p>
+    <div id="explore-buttons"></div>
+    <div id="explore-bars"></div>
+    <div id="explore-detail" aria-live="polite">Select a nation to see more detail.</div>
+  </div>
+  <script>
+    (function () {
+      var data = [
+        { name: "England", share: 74, note: "England produced the largest share of battery output, about three quarters of the total." },
+        { name: "Scotland", share: 24, note: "Scotland produced almost a quarter of the output. Great Britain's first grid-forming battery connected here in 2025." },
+        { name: "Wales", share: 2.1, note: "Wales produced a small share of the output, at 2.1%." }
+      ];
+      var btns = document.getElementById("explore-buttons");
+      var bars = document.getElementById("explore-bars");
+      var detail = document.getElementById("explore-detail");
+      var fills = [], buttons = [];
+      function select(i) {
+        detail.textContent = data[i].name + ": " + data[i].share + "% of output in 2025. " + data[i].note + " (DESNZ, 2026; provisional, figures rounded)";
+        for (var k = 0; k < data.length; k++) {
+          fills[k].className = "bar-fill" + (k === i ? " active" : "");
+          buttons[k].className = (k === i ? "active" : "");
+        }
+      }
+      data.forEach(function (d, i) {
+        var b = document.createElement("button");
+        b.textContent = d.name;
+        b.onclick = function () { select(i); };
+        btns.appendChild(b); buttons.push(b);
+        var row = document.createElement("div"); row.className = "bar-row";
+        var lab = document.createElement("div"); lab.className = "bar-label"; lab.textContent = d.name;
+        var track = document.createElement("div"); track.className = "bar-track";
+        var fill = document.createElement("div"); fill.className = "bar-fill"; fill.textContent = d.share + "%";
+        track.appendChild(fill); row.appendChild(lab); row.appendChild(track);
+        row.onclick = function () { select(i); };
+        bars.appendChild(row); fills.push(fill);
+      });
+      setTimeout(function () { data.forEach(function (d, i) { fills[i].style.width = Math.max(d.share, 6) + "%"; }); }, 100);
+    })();
+  </script>
+ 
+  <hr>
+  <h3 id="Presentation">Presentation</h3>
+  <video width="800" controls preload="metadata" style="max-width:100%;">
+    <source src="presentation.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+ 
   <hr>
   <h3 id="References">References</h3>
     <p class="ref" id="ref-Cao2024">Cao, X., Engelhardt, J., Ziras, C., Marinelli, M. and Zhao, N. (2024) 'Battery energy storage systems providing dynamic containment frequency response service', <i>International Journal of Electrical Power &amp; Energy Systems</i>, 162, article 110288. Available at: <a href="https://doi.org/10.1016/j.ijepes.2024.110288">https://doi.org/10.1016/j.ijepes.2024.110288</a> (Accessed: 9 December 2026).</p>
@@ -101,22 +161,22 @@
     <p class="ref" id="ref-Ofgem2020">Ofgem (2020) <i>9 August 2019 power outage report</i>. 3 January. Available at: <a href="https://www.ofgem.gov.uk/system/files/docs/2020/01/9_august_2019_power_outage_report.pdf">https://www.ofgem.gov.uk/system/files/docs/2020/01/9_august_2019_power_outage_report.pdf</a> (Accessed: 9 December 2026).</p>
     <p class="ref" id="ref-Ofgem2025">Ofgem (2025) <i>Ofgem super-charging clean power storage for first time in 40 years</i>. Press release, 8 April. Available at: <a href="https://ofgem.gov.uk/press-release/ofgem-super-charging-clean-power-storage-first-time-40-years">https://ofgem.gov.uk/press-release/ofgem-super-charging-clean-power-storage-first-time-40-years</a> (Accessed: 9 December 2026).</p>
     <p class="ref" id="ref-Ofgem2026">Ofgem (2026) <i>Ofgem gives green light to first wave of long duration electricity storage projects</i>. Press release, 4 December. Available at: <a href="https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects">https://ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects</a> (Accessed: 9 December 2026).</p>
-
+ 
   <!-- Adding last update -->
   <div id="last-updated">Loading last update time...</div>
-
+ 
   <!-- Verify Button -->
   <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
     Verify Last Modified Time
   </button>
-
+ 
   <script>
     async function getLastUpdatedTime() {
       const username = 'fepsfy7007311';
       const repo = 'FEPSFY7007311';
-
+ 
       const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-
+ 
       try {
         const response = await fetch(url, {
           method: 'GET',
@@ -124,15 +184,15 @@
             'Accept': 'application/vnd.github.v3+json',
           }
         });
-
+ 
         if (!response.ok) {
           throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
         }
-
+ 
         const commits = await response.json();
         if (commits && commits.length > 0) {
           const lastCommitDate = new Date(commits[0].commit.committer.date);
-
+ 
           // Displaying the time on load
           document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
         } else {
@@ -143,18 +203,18 @@
         document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
       }
     }
-
+ 
     // Function to verify the last update time by re-fetching it from the API
     async function verifyLastUpdatedTime() {
       document.getElementById('last-updated').innerText = 'Verifying...';
       await getLastUpdatedTime();
       alert("Last modified time has been successfully verified from GitHub API.");
     }
-
+ 
     // Initial load to display the time on page load
     window.onload = getLastUpdatedTime;
   </script>
-
+ 
   <!-- Word count function -->
   <p id="totalWordCount"></p>
   <hr>
@@ -165,7 +225,7 @@
       const wordArray = text.trim().split(/\s+/);
       return wordArray.length;
     }
-
+ 
     // Function to calculate and display total word count from selected sections
     function displayTotalWordCount() {
       const IntroductionCount = displayWordCount("Introduction_InText");
@@ -173,10 +233,11 @@
       const totalWordCount = IntroductionCount + AnalysisCount;
       document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
     }
-
+ 
     // Run the function for specific sections and display total count when the page loads
     window.addEventListener('load', displayTotalWordCount);
   </script>
-
+ 
 </body>
 </html>
+ 
